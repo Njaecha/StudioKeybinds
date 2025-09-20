@@ -26,29 +26,29 @@ namespace StudioKeybinds
         internal static ConfigEntry<bool> modEnabled;
 
         internal static ConfigEntry<KeyboardShortcut> SCundo;
-		internal static ConfigEntry<KeyboardShortcut> SCundo2;
+        internal static ConfigEntry<KeyboardShortcut> SCundo2;
         internal static ConfigEntry<KeyboardShortcut> SCredo;
-		internal static ConfigEntry<KeyboardShortcut> SCredo2;
-		internal static ConfigEntry<KeyboardShortcut> SCsave;
-		internal static ConfigEntry<KeyboardShortcut> SCexit;
+        internal static ConfigEntry<KeyboardShortcut> SCredo2;
+        internal static ConfigEntry<KeyboardShortcut> SCsave;
+        internal static ConfigEntry<KeyboardShortcut> SCexit;
 
-		internal static ConfigEntry<KeyboardShortcut> SCmoveToCam;
-		internal static ConfigEntry<KeyboardShortcut> SCduplicate;
-		internal static ConfigEntry<KeyboardShortcut> SCdelete;
-		internal static ConfigEntry<KeyboardShortcut> SCattach;
-		internal static ConfigEntry<KeyboardShortcut> SCdetach;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveToCam;
+        internal static ConfigEntry<KeyboardShortcut> SCduplicate;
+        internal static ConfigEntry<KeyboardShortcut> SCdelete;
+        internal static ConfigEntry<KeyboardShortcut> SCattach;
+        internal static ConfigEntry<KeyboardShortcut> SCdetach;
         internal static ConfigEntry<KeyboardShortcut> SCcopy;
 
-		internal static ConfigEntry<KeyboardShortcut> SCmove;
-		internal static ConfigEntry<KeyboardShortcut> SCrotate;
-		internal static ConfigEntry<KeyboardShortcut> SCscale;
-		internal static ConfigEntry<KeyboardShortcut> SChideTransfrom;
-		internal static ConfigEntry<KeyboardShortcut> SCtogglePlanes;
-		internal static ConfigEntry<KeyboardShortcut> SCtoggleCenter;
-		internal static ConfigEntry<KeyboardShortcut> SCsnap;
+        internal static ConfigEntry<KeyboardShortcut> SCmove;
+        internal static ConfigEntry<KeyboardShortcut> SCrotate;
+        internal static ConfigEntry<KeyboardShortcut> SCscale;
+        internal static ConfigEntry<KeyboardShortcut> SChideTransfrom;
+        internal static ConfigEntry<KeyboardShortcut> SCtogglePlanes;
+        internal static ConfigEntry<KeyboardShortcut> SCtoggleCenter;
+        internal static ConfigEntry<KeyboardShortcut> SCsnap;
 
-		internal static ConfigEntry<KeyboardShortcut> SCopenShortcutPage;
-		internal static ConfigEntry<KeyboardShortcut> SCscreenshot;
+        internal static ConfigEntry<KeyboardShortcut> SCopenShortcutPage;
+        internal static ConfigEntry<KeyboardShortcut> SCscreenshot;
 
         internal static ConfigEntry<KeyboardShortcut> XSCcam1;
         internal static ConfigEntry<KeyboardShortcut> XSCcam2;
@@ -62,27 +62,30 @@ namespace StudioKeybinds
         internal static ConfigEntry<KeyboardShortcut> XSCcam0;
         internal static ConfigEntry<KeyboardShortcut> XSCnextCam;
 
-		internal static ConfigEntry<KeyboardShortcut> SCfocusObject;
-		internal static ConfigEntry<KeyboardShortcut> SCresetAll;
-		internal static ConfigEntry<KeyboardShortcut> SCresetRot;
-		internal static ConfigEntry<KeyboardShortcut> SCresetRoll;
-		internal static ConfigEntry<KeyboardShortcut> SCresetFov;
-		internal static ConfigEntry<KeyboardShortcut> SCzoomIn;
-		internal static ConfigEntry<KeyboardShortcut> SCzoomOut;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveRight;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveLeft;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveUp;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveDown;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveForward;
-		internal static ConfigEntry<KeyboardShortcut> SCmoveBackwards;
-		internal static ConfigEntry<KeyboardShortcut> SCfovPlus;
-		internal static ConfigEntry<KeyboardShortcut> SCfovMinus;
-		internal static ConfigEntry<KeyboardShortcut> SCrollRight;
-		internal static ConfigEntry<KeyboardShortcut> SCrollLeft;
-		internal static ConfigEntry<KeyboardShortcut> SCrotateRight;
-		internal static ConfigEntry<KeyboardShortcut> SCrotateLeft;
-		internal static ConfigEntry<KeyboardShortcut> SCrotateUp;
-		internal static ConfigEntry<KeyboardShortcut> SCrotateDown;
+        internal static ConfigEntry<KeyboardShortcut> SCfocusObject;
+        internal static ConfigEntry<KeyboardShortcut> SCresetAll;
+        internal static ConfigEntry<KeyboardShortcut> SCresetRot;
+        internal static ConfigEntry<KeyboardShortcut> SCresetRoll;
+        internal static ConfigEntry<KeyboardShortcut> SCresetFov;
+        internal static ConfigEntry<KeyboardShortcut> SCzoomIn;
+        internal static ConfigEntry<KeyboardShortcut> SCzoomOut;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveRight;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveLeft;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveUp;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveDown;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveForward;
+        internal static ConfigEntry<KeyboardShortcut> SCmoveBackwards;
+        internal static ConfigEntry<KeyboardShortcut> SCfovPlus;
+        internal static ConfigEntry<KeyboardShortcut> SCfovMinus;
+        internal static ConfigEntry<KeyboardShortcut> SCrollRight;
+        internal static ConfigEntry<KeyboardShortcut> SCrollLeft;
+        internal static ConfigEntry<KeyboardShortcut> SCrotateRight;
+        internal static ConfigEntry<KeyboardShortcut> SCrotateLeft;
+        internal static ConfigEntry<KeyboardShortcut> SCrotateUp;
+        internal static ConfigEntry<KeyboardShortcut> SCrotateDown;
+
+        internal static ConfigEntry<KeyboardShortcut> LPNextPage;
+        internal static ConfigEntry<KeyboardShortcut> LPPreviousPage;
 
         void Awake()
         {
@@ -90,12 +93,12 @@ namespace StudioKeybinds
 
             modEnabled = Config.Bind("_General_", "Mod Enabled", true, "Enables/Disables the mod. Requires resart to take effect!");
 
-			SCundo = Config.Bind("Basic Shortcuts", "Undo", new KeyboardShortcut(KeyCode.Z, KeyCode.LeftControl), "Undos the last action if possible");
-			SCundo2 = Config.Bind("Basic Shortcuts", "Undo (Alternative)", new KeyboardShortcut(KeyCode.Z, KeyCode.RightControl), "Undos the last action if possible [Alternate Key]");
-			SCredo = Config.Bind("Basic Shortcuts", "Redo", new KeyboardShortcut(KeyCode.Z, KeyCode.LeftShift, KeyCode.LeftControl), "Redo the last undone action if possible");
-			SCredo2 = Config.Bind("Basic Shortcuts", "Redo (Alternative)", new KeyboardShortcut(KeyCode.Z,KeyCode.RightShift ,KeyCode.RightControl), "Redo the last undone action if possible [Alternate Key]");
-			SCsave = Config.Bind("Basic Shortcuts", "Save", new KeyboardShortcut(KeyCode.S, KeyCode.LeftControl), "Saves the Scene");
-			SCexit = Config.Bind("Basic Shortcuts", "Exit", new KeyboardShortcut(KeyCode.Escape), "Shows the quit game dialogue");
+            SCundo = Config.Bind("Basic Shortcuts", "Undo", new KeyboardShortcut(KeyCode.Z, KeyCode.LeftControl), "Undos the last action if possible");
+            SCundo2 = Config.Bind("Basic Shortcuts", "Undo (Alternative)", new KeyboardShortcut(KeyCode.Z, KeyCode.RightControl), "Undos the last action if possible [Alternate Key]");
+            SCredo = Config.Bind("Basic Shortcuts", "Redo", new KeyboardShortcut(KeyCode.Z, KeyCode.LeftShift, KeyCode.LeftControl), "Redo the last undone action if possible");
+            SCredo2 = Config.Bind("Basic Shortcuts", "Redo (Alternative)", new KeyboardShortcut(KeyCode.Z,KeyCode.RightShift ,KeyCode.RightControl), "Redo the last undone action if possible [Alternate Key]");
+            SCsave = Config.Bind("Basic Shortcuts", "Save", new KeyboardShortcut(KeyCode.S, KeyCode.LeftControl), "Saves the Scene");
+            SCexit = Config.Bind("Basic Shortcuts", "Exit", new KeyboardShortcut(KeyCode.Escape), "Shows the quit game dialogue");
 
             SCmoveToCam = Config.Bind("Object Shortcuts", "Move to Camera", new KeyboardShortcut(KeyCode.C), "Moves the selected object to the camera target");
             SCduplicate = Config.Bind("Object Shortcuts", "Duplicate", new KeyboardShortcut(KeyCode.D, KeyCode.LeftControl), "Duplicates the selected objects");
@@ -166,9 +169,18 @@ namespace StudioKeybinds
             SCrotateDown = Config.Bind("Camera Rotate Shortcuts", "Rotate Down", new KeyboardShortcut(KeyCode.Keypad2), "Rotates the camera down.\n ATTENTION: This Shortcut can only hold a single key!");
             SCrotateDown.SettingChanged += trimModifier;
 
+            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Next Page", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page.\n ATTENTION: This Shortcut can only hold a single key!");
+            LPNextPage.SettingChanged += trimModifier;
+            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Previous Page", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page.\n ATTENTION: This Shortcut can only hold a single key!");
+            LPPreviousPage.SettingChanged += trimModifier;
+
             var harmony = new Harmony(GUID);
             if (modEnabled.Value)
+            {
                 harmony.PatchAll();
+                //I expected the above to do this too, but it didn't until I manually added this.
+                harmony.PatchAll(typeof(SceneLoadSceneHook));
+            }
 
         }
 
