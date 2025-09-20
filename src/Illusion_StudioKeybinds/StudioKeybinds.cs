@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using UnityEngine;
-using BepInEx;
+﻿using BepInEx;
 using BepInEx.Configuration;
 using BepInEx.Logging;
 using HarmonyLib;
-using Studio;
-using Manager;
+using System;
+using UnityEngine;
 
 namespace StudioKeybinds
 {
@@ -16,9 +11,9 @@ namespace StudioKeybinds
     [BepInProcess("CharaStudio")]
     public class StudioKeybinds : BaseUnityPlugin
     {
-        public const string PluginName = "KK_StudioKeybinds";
+        public const string PluginName = "Illusion_StudioKeybinds";
         public const string GUID = "org.njaecha.plugins.studiokeybinds";
-        public const string Version = "1.0.1";
+        public const string Version = "1.1";
 
         internal new static ManualLogSource Logger;
 
@@ -83,9 +78,12 @@ namespace StudioKeybinds
         internal static ConfigEntry<KeyboardShortcut> SCrotateUp;
         internal static ConfigEntry<KeyboardShortcut> SCrotateDown;
 
+        internal static ConfigEntry<KeyboardShortcut> LPNextPage;
+        internal static ConfigEntry<KeyboardShortcut> LPPreviousPage;
+
         void Awake()
         {
-            StudioKeybinds.Logger = base.Logger;
+            Logger = base.Logger;
 
             modEnabled = Config.Bind("_General_", "Mod Enabled", true, "Enables/Disables the mod. Requires resart to take effect!");
 
@@ -165,10 +163,18 @@ namespace StudioKeybinds
             SCrotateDown = Config.Bind("Camera Rotate Shortcuts", "Rotate Down", new KeyboardShortcut(KeyCode.Keypad2), "Rotates the camera down.\n ATTENTION: This Shortcut can only hold a single key!");
             SCrotateDown.SettingChanged += trimModifier;
 
+            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Next Page", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page.\n ATTENTION: This Shortcut can only hold a single key!");
+            LPNextPage.SettingChanged += trimModifier;
+            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Previous Page", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page.\n ATTENTION: This Shortcut can only hold a single key!");
+            LPPreviousPage.SettingChanged += trimModifier;
+
             var harmony = new Harmony(GUID);
             if (modEnabled.Value)
+            {
                 harmony.PatchAll();
-
+                //I expected the above to do this too, but it didn't until I manually added this.
+                harmony.PatchAll(typeof(SceneLoadSceneHook));
+            }
         }
 
         private void trimModifier(object sender, EventArgs e)
@@ -252,24 +258,34 @@ namespace StudioKeybinds
             {
                 case 49:
                     return XSCcam1.Value.IsDown();
+
                 case 50:
                     return XSCcam2.Value.IsDown();
+
                 case 51:
                     return XSCcam3.Value.IsDown();
+
                 case 52:
                     return XSCcam4.Value.IsDown();
+
                 case 53:
                     return XSCcam5.Value.IsDown();
+
                 case 54:
                     return XSCcam6.Value.IsDown();
+
                 case 55:
                     return XSCcam7.Value.IsDown();
+
                 case 56:
                     return XSCcam8.Value.IsDown();
+
                 case 57:
                     return XSCcam9.Value.IsDown();
+
                 case 48:
                     return XSCcam0.Value.IsDown();
+
                 default:
                     return false;
             }

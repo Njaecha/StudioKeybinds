@@ -1,12 +1,10 @@
-﻿using System;
+﻿using HarmonyLib;
+using Studio;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Reflection;
 using System.Reflection.Emit;
-using HarmonyLib;
-using Studio;
 using UnityEngine;
 
 namespace StudioKeybinds
@@ -18,9 +16,8 @@ namespace StudioKeybinds
         {
             var code = new List<CodeInstruction>(instructions);
 
-            for (int i = 0; i < code.Count -1; i++)
+            for (int i = 0; i < code.Count - 1; i++)
             {
-
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)122 && code[i - 1].opcode == OpCodes.Ldloc_1)
                 {
                     MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsRedo), new Type[] { typeof(int) });
@@ -35,52 +32,52 @@ namespace StudioKeybinds
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)102)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsFocusObject), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsFocusObject), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)99)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsMoveToCam), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsMoveToCam), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)115)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsSave), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsSave), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                     code.RemoveAt(i - 1);
                     code.RemoveAt(i - 1);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)100)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsDuplicate), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsDuplicate), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                     code.RemoveAt(i - 1);
                     code.RemoveAt(i - 1);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)127)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsDelete), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsDelete), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)119)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsMove), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsMove), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)101)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsRotate), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsRotate), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)114)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsScale), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsScale), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)113)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsHideTransfrom), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsHideTransfrom), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)106)
                 {
@@ -94,25 +91,27 @@ namespace StudioKeybinds
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4 && (int)code[i].operand == 292)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsScreenshot), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsScreenshot), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4 && (int)code[i].operand == 283)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsOpenShortcutPage), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsOpenShortcutPage), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
                 if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)27)
                 {
-                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsExit), new Type[]{ typeof(int)});
-                    code[i+1] = new CodeInstruction(OpCodes.Call, info);
+                    MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsExit), new Type[] { typeof(int) });
+                    code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
-
+#if KKS
+                //Properly set by KK, not required there.
                 MethodInfo gameExitInfo = AccessTools.Method(typeof(ExitDialog), nameof(ExitDialog.GameEnd), new Type[] { typeof(bool) });
                 if (code[i].opcode == OpCodes.Ldc_I4_0 && code[i + 1].opcode == OpCodes.Call && (MethodInfo)code[i + 1].operand == gameExitInfo)
                 {
                     code[i] = new CodeInstruction(OpCodes.Ldc_I4_1);
                 }
+#endif
                 MethodInfo getKeyDownInfo = AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new Type[] { typeof(KeyCode) });
                 if (code[i].opcode == OpCodes.Ldelem_I4 && code[i + 1].opcode == OpCodes.Call && (MethodInfo)code[i + 1].operand == getKeyDownInfo)
                 {
@@ -125,13 +124,11 @@ namespace StudioKeybinds
                     MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsNextCam), new Type[] { typeof(int) });
                     code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
-
             }
 
             StudioKeybinds.Logger.LogInfo("patched ShortcutKeyCtrl.Update");
             return code.AsEnumerable();
         }
-        
     }
 
     [HarmonyPatch(typeof(Studio.CameraControl))]
@@ -144,9 +141,8 @@ namespace StudioKeybinds
 
             for (int i = 0; i < code.Count - 1; i++)
             {
-
                 MethodInfo getKeyDownInfo = AccessTools.Method(typeof(Input), nameof(Input.GetKeyDown), new Type[] { typeof(KeyCode) });
-                if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)97 && code[i+1].opcode == OpCodes.Call && (MethodInfo)code[i+1].operand == getKeyDownInfo)
+                if (code[i].opcode == OpCodes.Ldc_I4_S && (sbyte)code[i].operand == (sbyte)97 && code[i + 1].opcode == OpCodes.Call && (MethodInfo)code[i + 1].operand == getKeyDownInfo)
                 {
                     MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsResetAll), new Type[] { typeof(int) });
                     code[i + 1] = new CodeInstruction(OpCodes.Call, info);
@@ -246,16 +242,14 @@ namespace StudioKeybinds
                     MethodInfo info = AccessTools.Method(typeof(StudioKeybinds), nameof(StudioKeybinds.IsFovPlus), new Type[] { typeof(int) });
                     code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
-
             }
-
 
             StudioKeybinds.Logger.LogInfo("patched CameraControl.InputKeyProc");
             return code.AsEnumerable();
         }
     }
 
-    [HarmonyPatch(typeof(Studio.GuideMove), "AxisMove")]
+    [HarmonyPatch(typeof(GuideMove), "AxisMove")]
     class GuideMovePatch
     {
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -270,14 +264,12 @@ namespace StudioKeybinds
                 }
             }
 
-
             StudioKeybinds.Logger.LogInfo("patched GuideMove.AxisMove");
             return code.AsEnumerable();
         }
     }
 
-
-    [HarmonyPatch(typeof(Studio.TreeNodeCtrl), "SetSelectNode")]
+    [HarmonyPatch(typeof(TreeNodeCtrl), "SetSelectNode")]
     class TreeNodePatch
     {
         static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
@@ -301,7 +293,6 @@ namespace StudioKeybinds
                     code[i + 1] = new CodeInstruction(OpCodes.Call, info);
                 }
             }
-
 
             StudioKeybinds.Logger.LogInfo("patched TreeNodeCtrl.SetSelectNode");
             return code.AsEnumerable();
