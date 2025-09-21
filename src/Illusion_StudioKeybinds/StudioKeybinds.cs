@@ -147,8 +147,8 @@ namespace StudioKeybinds
             SCrotateUp = Config.Bind("Camera Rotate Shortcuts", "Rotate Up", KeyCode.Keypad8, "Rotates the camera up.");
             SCrotateDown = Config.Bind("Camera Rotate Shortcuts", "Rotate Down", KeyCode.Keypad2, "Rotates the camera down.");
 
-            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Next Page", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page.");
-            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Previous Page", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page.");
+            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Page Down", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page below.");
+            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Page Up", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page above.");
 
             var harmony = new Harmony(GUID);
             if (modEnabled.Value)
