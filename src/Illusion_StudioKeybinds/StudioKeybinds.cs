@@ -61,27 +61,27 @@ namespace StudioKeybinds
         internal static ConfigEntry<KeyboardShortcut> SCresetRot;
         internal static ConfigEntry<KeyboardShortcut> SCresetRoll;
         internal static ConfigEntry<KeyboardShortcut> SCresetFov;
-        internal static ConfigEntry<KeyboardShortcut> SCzoomIn;
-        internal static ConfigEntry<KeyboardShortcut> SCzoomOut;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveRight;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveLeft;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveUp;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveDown;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveForward;
-        internal static ConfigEntry<KeyboardShortcut> SCmoveBackwards;
-        internal static ConfigEntry<KeyboardShortcut> SCfovPlus;
-        internal static ConfigEntry<KeyboardShortcut> SCfovMinus;
-        internal static ConfigEntry<KeyboardShortcut> SCrollRight;
-        internal static ConfigEntry<KeyboardShortcut> SCrollLeft;
-        internal static ConfigEntry<KeyboardShortcut> SCrotateRight;
-        internal static ConfigEntry<KeyboardShortcut> SCrotateLeft;
-        internal static ConfigEntry<KeyboardShortcut> SCrotateUp;
-        internal static ConfigEntry<KeyboardShortcut> SCrotateDown;
+        internal static ConfigEntry<KeyCode> SCzoomIn;
+        internal static ConfigEntry<KeyCode> SCzoomOut;
+        internal static ConfigEntry<KeyCode> SCmoveRight;
+        internal static ConfigEntry<KeyCode> SCmoveLeft;
+        internal static ConfigEntry<KeyCode> SCmoveUp;
+        internal static ConfigEntry<KeyCode> SCmoveDown;
+        internal static ConfigEntry<KeyCode> SCmoveForward;
+        internal static ConfigEntry<KeyCode> SCmoveBackwards;
+        internal static ConfigEntry<KeyCode> SCfovPlus;
+        internal static ConfigEntry<KeyCode> SCfovMinus;
+        internal static ConfigEntry<KeyCode> SCrollRight;
+        internal static ConfigEntry<KeyCode> SCrollLeft;
+        internal static ConfigEntry<KeyCode> SCrotateRight;
+        internal static ConfigEntry<KeyCode> SCrotateLeft;
+        internal static ConfigEntry<KeyCode> SCrotateUp;
+        internal static ConfigEntry<KeyCode> SCrotateDown;
 
         internal static ConfigEntry<KeyboardShortcut> LPNextPage;
         internal static ConfigEntry<KeyboardShortcut> LPPreviousPage;
 
-        void Awake()
+        private void Awake()
         {
             Logger = base.Logger;
 
@@ -130,43 +130,25 @@ namespace StudioKeybinds
             SCresetRoll = Config.Bind("Camera Rotate Shortcuts", "Reset Roll", new KeyboardShortcut(KeyCode.Slash), "Resets the camera roll (Z)");
             SCresetFov = Config.Bind("Camera FOV Shortcuts", "Reset FOV", new KeyboardShortcut(KeyCode.Semicolon), "Resets the camera FOV");
 
-            SCzoomIn = Config.Bind("Camera Base Shortcuts", "Zoom In", new KeyboardShortcut(KeyCode.Home), "Zooms the camera in.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCzoomIn.SettingChanged += trimModifier;
-            SCzoomOut = Config.Bind("Camera Base Shortcuts", "Zoom Out", new KeyboardShortcut(KeyCode.End), "Zooms the camera out.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCzoomOut.SettingChanged += trimModifier;
-            SCmoveRight = Config.Bind("Camera Move Shortcuts", "Move Right", new KeyboardShortcut(KeyCode.RightArrow), "Moves the camera target right.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveRight.SettingChanged += trimModifier;
-            SCmoveLeft = Config.Bind("Camera Move Shortcuts", "Move Left", new KeyboardShortcut(KeyCode.LeftArrow), "Moves the camera target left.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveLeft.SettingChanged += trimModifier;
-            SCmoveForward = Config.Bind("Camera Move Shortcuts", "Move Forward", new KeyboardShortcut(KeyCode.UpArrow), "Moves the camera target forward.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveForward.SettingChanged += trimModifier;
-            SCmoveBackwards = Config.Bind("Camera Move Shortcuts", "Move Backwards", new KeyboardShortcut(KeyCode.DownArrow), "Moves the camera target backwards.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveBackwards.SettingChanged += trimModifier;
-            SCmoveUp = Config.Bind("Camera Move Shortcuts", "Move Up", new KeyboardShortcut(KeyCode.PageUp), "Moves the camera target up.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveUp.SettingChanged += trimModifier;
-            SCmoveDown = Config.Bind("Camera Move Shortcuts", "Move Down", new KeyboardShortcut(KeyCode.PageDown), "Moves the camera target down.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCmoveDown.SettingChanged += trimModifier;
-            SCfovPlus = Config.Bind("Camera FOV Shortcuts", "Increase FOV", new KeyboardShortcut(KeyCode.Equals), "Increases the camera FOV.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCfovPlus.SettingChanged += trimModifier;
-            SCfovMinus = Config.Bind("Camera FOV Shortcuts", "Decrease FOV", new KeyboardShortcut(KeyCode.RightBracket), "Decreases the camera FOV.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCfovMinus.SettingChanged += trimModifier;
-            SCrollRight = Config.Bind("Camera Rotate Shortcuts", "Roll Right", new KeyboardShortcut(KeyCode.Period), "Rolls the camera right (rotate on Z).\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrollRight.SettingChanged += trimModifier;
-            SCrollLeft = Config.Bind("Camera Rotate Shortcuts", "Roll Left", new KeyboardShortcut(KeyCode.Backslash), "Rolls the camera left (rotate on Z).\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrollLeft.SettingChanged += trimModifier;
-            SCrotateRight = Config.Bind("Camera Rotate Shortcuts", "Rotate Right", new KeyboardShortcut(KeyCode.Keypad6), "Rotates the camera right.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrotateRight.SettingChanged += trimModifier;
-            SCrotateLeft = Config.Bind("Camera Rotate Shortcuts", "Rotate Left", new KeyboardShortcut(KeyCode.Keypad4), "Rotates the camera left.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrotateLeft.SettingChanged += trimModifier;
-            SCrotateUp = Config.Bind("Camera Rotate Shortcuts", "Rotate Up", new KeyboardShortcut(KeyCode.Keypad8), "Rotates the camera up.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrotateUp.SettingChanged += trimModifier;
-            SCrotateDown = Config.Bind("Camera Rotate Shortcuts", "Rotate Down", new KeyboardShortcut(KeyCode.Keypad2), "Rotates the camera down.\n ATTENTION: This Shortcut can only hold a single key!");
-            SCrotateDown.SettingChanged += trimModifier;
+            SCzoomIn = Config.Bind("Camera Base Shortcuts", "Zoom In", KeyCode.Home, "Zooms the camera in.");
+            SCzoomOut = Config.Bind("Camera Base Shortcuts", "Zoom Out", KeyCode.End, "Zooms the camera out.");
+            SCmoveRight = Config.Bind("Camera Move Shortcuts", "Move Right", KeyCode.RightArrow, "Moves the camera target right.");
+            SCmoveLeft = Config.Bind("Camera Move Shortcuts", "Move Left", KeyCode.LeftArrow, "Moves the camera target left.");
+            SCmoveForward = Config.Bind("Camera Move Shortcuts", "Move Forward", KeyCode.UpArrow, "Moves the camera target forward.");
+            SCmoveBackwards = Config.Bind("Camera Move Shortcuts", "Move Backwards", KeyCode.DownArrow, "Moves the camera target backwards.");
+            SCmoveUp = Config.Bind("Camera Move Shortcuts", "Move Up", KeyCode.PageUp, "Moves the camera target up.");
+            SCmoveDown = Config.Bind("Camera Move Shortcuts", "Move Down", KeyCode.PageDown, "Moves the camera target down.");
+            SCfovPlus = Config.Bind("Camera FOV Shortcuts", "Increase FOV", KeyCode.Equals, "Increases the camera FOV.");
+            SCfovMinus = Config.Bind("Camera FOV Shortcuts", "Decrease FOV", KeyCode.RightBracket, "Decreases the camera FOV.");
+            SCrollRight = Config.Bind("Camera Rotate Shortcuts", "Roll Right", KeyCode.Period, "Rolls the camera right (rotate on Z).");
+            SCrollLeft = Config.Bind("Camera Rotate Shortcuts", "Roll Left", KeyCode.Backslash, "Rolls the camera left (rotate on Z).");
+            SCrotateRight = Config.Bind("Camera Rotate Shortcuts", "Rotate Right", KeyCode.Keypad6, "Rotates the camera right.");
+            SCrotateLeft = Config.Bind("Camera Rotate Shortcuts", "Rotate Left", KeyCode.Keypad4, "Rotates the camera left.");
+            SCrotateUp = Config.Bind("Camera Rotate Shortcuts", "Rotate Up", KeyCode.Keypad8, "Rotates the camera up.");
+            SCrotateDown = Config.Bind("Camera Rotate Shortcuts", "Rotate Down", KeyCode.Keypad2, "Rotates the camera down.");
 
-            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Next Page", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page.\n ATTENTION: This Shortcut can only hold a single key!");
-            LPNextPage.SettingChanged += trimModifier;
-            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Previous Page", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page.\n ATTENTION: This Shortcut can only hold a single key!");
-            LPPreviousPage.SettingChanged += trimModifier;
+            LPNextPage = Config.Bind("Scene Load Page Shortcuts", "Next Page", new KeyboardShortcut(KeyCode.PageDown), "Changes to the next page.");
+            LPPreviousPage = Config.Bind("Scene Load Page Shortcuts", "Previous Page", new KeyboardShortcut(KeyCode.PageUp), "Changes to the previous page.");
 
             var harmony = new Harmony(GUID);
             if (modEnabled.Value)
@@ -175,12 +157,6 @@ namespace StudioKeybinds
                 //I expected the above to do this too, but it didn't until I manually added this.
                 harmony.PatchAll(typeof(SceneLoadSceneHook));
             }
-        }
-
-        private void trimModifier(object sender, EventArgs e)
-        {
-            ConfigEntry<KeyboardShortcut> entry = (ConfigEntry<KeyboardShortcut>)sender;
-            entry.Value = new KeyboardShortcut(entry.Value.MainKey);
         }
 
         public static bool IsAlwaysTrue(int i)
@@ -312,67 +288,67 @@ namespace StudioKeybinds
         }
         public static bool IsZoomIn(int i)
         {
-            return Input.GetKey(SCzoomIn.Value.MainKey);
+            return Input.GetKey(SCzoomIn.Value);
         }
         public static bool IsZoomOut(int i)
         {
-            return Input.GetKey(SCzoomOut.Value.MainKey);
+            return Input.GetKey(SCzoomOut.Value);
         }
         public static bool IsMoveRight(int i)
         {
-            return Input.GetKey(SCmoveRight.Value.MainKey);
+            return Input.GetKey(SCmoveRight.Value);
         }
         public static bool IsMoveLeft(int i)
         {
-            return Input.GetKey(SCmoveLeft.Value.MainKey);
+            return Input.GetKey(SCmoveLeft.Value);
         }
         public static bool IsMoveForward(int i)
         {
-            return Input.GetKey(SCmoveForward.Value.MainKey);
+            return Input.GetKey(SCmoveForward.Value);
         }
         public static bool IsMoveBackwards(int i)
         {
-            return Input.GetKey(SCmoveBackwards.Value.MainKey);
+            return Input.GetKey(SCmoveBackwards.Value);
         }
         public static bool IsMoveUp(int i)
         {
-            return Input.GetKey(SCmoveUp.Value.MainKey);
+            return Input.GetKey(SCmoveUp.Value);
         }
         public static bool IsMoveDown(int i)
         {
-            return Input.GetKey(SCmoveDown.Value.MainKey);
+            return Input.GetKey(SCmoveDown.Value);
         }
         public static bool IsRollRight(int i)
         {
-            return Input.GetKey(SCrollRight.Value.MainKey);
+            return Input.GetKey(SCrollRight.Value);
         }
         public static bool IsRollLeft(int i)
         {
-            return Input.GetKey(SCrollLeft.Value.MainKey);
+            return Input.GetKey(SCrollLeft.Value);
         }
         public static bool IsRotateRight(int i)
         {
-            return Input.GetKey(SCrotateRight.Value.MainKey);
+            return Input.GetKey(SCrotateRight.Value);
         }
         public static bool IsRotateLeft(int i)
         {
-            return Input.GetKey(SCrotateLeft.Value.MainKey);
+            return Input.GetKey(SCrotateLeft.Value);
         }
         public static bool IsRotateUp(int i)
         {
-            return Input.GetKey(SCrotateUp.Value.MainKey);
+            return Input.GetKey(SCrotateUp.Value);
         }
         public static bool IsRotateDown(int i)
         {
-            return Input.GetKey(SCrotateDown.Value.MainKey);
+            return Input.GetKey(SCrotateDown.Value);
         }
         public static bool IsFovMinus(int i)
         {
-            return Input.GetKey(SCfovMinus.Value.MainKey);
+            return Input.GetKey(SCfovMinus.Value);
         }
         public static bool IsFovPlus(int i)
         {
-            return Input.GetKey(SCfovPlus.Value.MainKey);
+            return Input.GetKey(SCfovPlus.Value);
         }
         public static bool IsSnap(int i)
         {
